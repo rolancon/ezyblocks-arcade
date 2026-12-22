@@ -1,0 +1,66 @@
+/* EzyBlocks Arcade: console look for the simulator page. */
+#wrap {
+    --sim-background-color: #249ca3; --sim-button-stroke: #397382; --sim-text-color: #cecece;
+    --sim-button-fill: #333; --sim-dpad-fill: #397382; --sim-joystick-handle-stroke: #999;
+    position: fixed; inset: 0; overflow: hidden;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: "Press Start 2P", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+.no-select { -webkit-user-select: none; user-select: none; }
+.hidden { visibility: hidden; }
+
+/* portrait: screen on top, controls underneath */
+.game-player {
+    display: grid; width: 100%; height: 100%; padding: 4vmin;
+    grid-template: "screen screen" minmax(0, 1fr) "sys sys" auto "joy btn" minmax(0, 34vh) / 1fr 1fr;
+    gap: 1.5vmin; background: var(--sim-background-color); border-radius: 4vmin;
+}
+.game-embed { grid-area: screen; display: flex; align-items: center; justify-content: center; min-height: 0; container-type: size; }
+#game-screen {
+    width: min(100cqw, 133.333cqh); aspect-ratio: 4 / 3; background: #000; border-radius: 1.2vmin; outline: none;
+    border: 1.4vmin solid #111; image-rendering: pixelated; touch-action: none;
+}
+#game-screen:focus-visible { border-color: #ffc93c; }
+.game-sys-button-group { grid-area: sys; display: flex; justify-content: flex-end; gap: 2vmin; padding: 0 2vmin; }
+.game-sys-button {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 11vmin; height: 7vmin; padding: 0 2.5vmin; cursor: pointer;
+    color: var(--sim-text-color); background: var(--sim-button-fill); border: .8vmin solid var(--sim-button-stroke); border-radius: 3.5vmin; font: bold 3.2vmin/1 inherit; font-size: 3.2vmin; font-family: inherit;
+}
+.game-sys-button:hover, .game-sys-button:focus-visible { filter: brightness(1.35); }
+.game-joystick { grid-area: joy; } .game-buttons { grid-area: btn; }
+.game-joystick, .game-buttons { display: flex; align-items: center; justify-content: center; min-height: 0; touch-action: none; }
+.game-joystick-svg, .game-button-svg { width: 100%; height: 100%; cursor: pointer; touch-action: none; }
+
+.joystick-background { fill: var(--sim-dpad-fill); stroke: var(--sim-button-stroke); stroke-width: 2; }
+.dpad-up, .dpad-down, .dpad-left, .dpad-right, .dpad-center { fill: var(--sim-text-color); }
+.dpad-up.active, .dpad-down.active, .dpad-left.active, .dpad-right.active { fill: #ffc93c; }
+.joystick-handle { fill: var(--sim-button-fill); stroke: var(--sim-joystick-handle-stroke); stroke-width: 2; }
+.button-a, .button-b { fill: var(--sim-button-fill); stroke: var(--sim-button-stroke); stroke-width: 2.5; }
+.button-a { fill: var(--sim-button-a-fill, var(--sim-button-fill)); } .button-b { fill: var(--sim-button-b-fill, var(--sim-button-fill)); }
+.button-a.active, .button-b.active { filter: brightness(1.8); }
+.label-a, .label-b { fill: var(--sim-text-color); font-weight: bold; pointer-events: none; }
+.retro-direction-arrow { fill: var(--sim-background-color); pointer-events: none; }
+.retro .game-player { border: 1.2vmin solid var(--sim-console-border, transparent); }
+.retro #game-screen { border-color: var(--sim-screen-top-bottom-border, #111) var(--sim-screen-side-border, #111); }
+.high-contrast .game-player { border: 2px solid #fff; }
+
+/* landscape: controls left and right of the screen */
+@media (min-aspect-ratio: 5/4) {
+    #wrap:not(.portrait-only) .game-player { grid-template: "joy screen btn" minmax(0, 1fr) "joy sys btn" auto / 22vw minmax(0, 1fr) 22vw; }
+}
+/* only the screen (thumbnails, code snippets, tiny frames) */
+.just-screen .game-sys-button-group, .just-screen .game-joystick, .just-screen .game-buttons { display: none !important; }
+.game-player.just-screen { display: block; padding: 0; background: transparent; }
+.game-player.just-screen .game-embed { width: 100%; height: 100%; }
+.game-player.just-screen #game-screen { border: 0; }
+.game-player.no-padding { padding: 0; border-radius: 0; }
+@media (max-height: 160px) {
+    .game-sys-button-group, .game-joystick, .game-buttons { display: none; }
+    .game-player, #wrap:not(.portrait-only) .game-player { grid-template: "screen" minmax(0, 1fr) / 1fr; }
+}
+
+#debug-stats { position: absolute; top: 0; left: 0; z-index: 2; font-size: 10px; color: #fff; background: rgba(0, 0, 0, .5); white-space: pre; pointer-events: none; }
+#safari-mute-button-outer { position: absolute; top: 10px; right: 10px; z-index: 3; }
+.safari-mute-button, #safari-enable-game button { padding: .75rem; border: 0; border-radius: .3rem; cursor: pointer; color: #1a1a1a; background: #ffc93c; font: bold 16px sans-serif; }
+.safari-mute-button svg { width: 24px; height: 24px; display: block; }
+#safari-enable-game { position: absolute; inset: 0; z-index: 3; align-items: center; justify-content: center; background: rgba(0, 0, 0, .5); }

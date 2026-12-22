@@ -1,0 +1,103 @@
+{
+  "version": "20261222a",
+  "route": "/blocks/arcade",
+  "upstream": {
+    "repo": "https://github.com/microsoft/pxt-arcade.git",
+    "tag": "v4.2.2",
+    "npm": "pxt-arcade@4.2.2"
+  },
+  "target": {
+    "name": "EzyBlocks Arcade",
+    "nickname": "EzyBlocks Arcade",
+    "title": "EzyBlocks Arcade",
+    "thumbnailName": "EzyBlocks Arcade",
+    "description": "Make your own retro arcade games with blocks, JavaScript and Python. By EzyCode, based on MakeCode Arcade."
+  },
+  "appTheme": {
+    "logoUrl": "https://ezycode.tech/",
+    "logo": "/static/ezy/logo.svg",
+    "docsLogo": "/static/ezy/logo.svg",
+    "portraitLogo": "/static/ezy/logo.svg",
+    "footerLogo": "/static/ezy/logo.svg",
+    "cardLogo": "/static/ezy/card.png",
+    "appLogo": "/static/ezy/icon-192.png",
+    "organization": "EzyCode",
+    "organizationText": "EzyBlocks Arcade",
+    "organizationShortText": "EzyBlocks",
+    "organizationUrl": "https://ezycode.tech/",
+    "homeUrl": "https://ezycode.tech/blocks/arcade/",
+    "accentColor": "#1a1a1a",
+    "copyrightText": "EzyBlocks Arcade by EzyCode. Based on Microsoft MakeCode Arcade, (c) Microsoft Corporation, MIT License. Not affiliated with or endorsed by Microsoft.",
+    "availableLocales": [
+      "en",
+      "ca"
+    ],
+    "defaultLocale": "en",
+    "selectLanguage": true,
+    "disableLiveTranslations": true,
+    "chooseLanguageRestrictionOnNewProject": true,
+    "docMenu": [
+      {
+        "name": "Docs",
+        "path": "https://arcade.makecode.com/docs"
+      }
+    ],
+    "githubEditor": false,
+    "multiplayer": false,
+    "shareToKiosk": false,
+    "feedbackEnabled": false,
+    "immersiveReader": false,
+    "showOpenInVscode": false,
+    "shareHomepageContent": false,
+    "experiments": [],
+    "enabledFeatures": {
+      "blocksErrorList": {}
+    }
+  },
+  "removeAppTheme": [
+    "organizationLogo",
+    "organizationWideLogo",
+    "homeScreenHero",
+    "homeScreenHeroGallery",
+    "crowdinProject",
+    "tours",
+    "ocvAppId",
+    "ocvFrameUrl",
+    "socialOptions"
+  ],
+  "colors": {
+    "pxt-header-background": "#1a1a1a",
+    "pxt-header-foreground": "#FFFFFF",
+    "pxt-header-background-hover": "#FFC93C",
+    "pxt-header-foreground-hover": "#1a1a1a",
+    "pxt-header-stencil": "#3a3a3a"
+  },
+  "keepDocs": [
+    "reference",
+    "static"
+  ],
+  "keepStatic": [
+    "logo.svg",
+    "logo.png",
+    "icons",
+    "hardware",
+    "reference",
+    "avatar.svg",
+    "githubfilelogo.svg",
+    "testfilelogo.svg"
+  ],
+  "removeFromSite": [
+    "skillmap",
+    "skillmap.html",
+    "multiplayer",
+    "multiplayer.html",
+    "kiosk",
+    "kiosk.html",
+    "teachertool",
+    "teachertool.html",
+    "authcode",
+    "authcode.html",
+    "tutorialtool",
+    "tutorialtool.html"
+  ]
+}
