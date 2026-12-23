@@ -1,11 +1,45 @@
-/* EzyBlocks Arcade: language selection & EzyCode header logo link.
+/* EzyBlocks Arcade: language selection, EzyCode header logo link & branding overrides.
  * Order: ?lang= in the URL, then the saved choice, then English.
  * The choice lives in its own key, apart from EzyBlocks Beginner, EzyBlocks Plus and ezycode.tech. */
 (function () {
     var KEY = "ezyblocks-arcade-lang";
     var LANGS = ["en", "ca"];
     var EZY_HOME_URL = "https://ezycode.tech/";
+    var EZY_ARCADE_URL = "https://ezycode.tech/blocks/arcade/";
     var FOOTER_CA = "EzyBlocks Arcade, d'EzyCode. Basat en Microsoft MakeCode Arcade, (c) Microsoft Corporation, llicència MIT. Sense cap vincle amb Microsoft ni el seu aval.";
+    var EN_OVERRIDES = {
+        "MakeCode Home": "EzyBlocks Arcade Home",
+        "MakeCode {0} Logo, return to home page": "EzyBlocks {0} Logo, return to home page",
+        "A MakeCode project": "An EzyBlocks Arcade project",
+        "Authorize MakeCode": "Authorize EzyBlocks Arcade",
+        "Automatically created from MakeCode.": "Automatically created from EzyBlocks Arcade.",
+        "Check out my new MakeCode project!": "Check out my new EzyBlocks Arcade game!",
+        "I would like to receive the MakeCode newsletter. ": "I would like to receive the EzyCode newsletter. ",
+        "If you already have write permissions to this repository, you may have to authorize the MakeCode App in the {0} organization.": "If you already have write permissions to this repository, you may have to authorize the EzyBlocks Arcade app in the {0} organization.",
+        "Initial files for MakeCode project": "Initial files for EzyBlocks Arcade project",
+        "Initialize GitHub repository for MakeCode?": "Initialize GitHub repository for EzyBlocks Arcade?",
+        "Leave Feedback for Microsoft": "Leave Feedback",
+        "MakeCode extension for my gadget": "EzyBlocks extension for my gadget",
+        "Open Microsoft MakeCode forum": "Open EzyCode website",
+        "Put something like 'MakeCode {0}' in description": "Put something like 'EzyBlocks {0}' in description",
+        "Share to MakeCode Arcade Kiosk": "Share to Arcade Kiosk",
+        "The URL will start the MakeCode editor in your tutorial.": "The URL will start the EzyBlocks Arcade editor in your tutorial.",
+        "The code you're trying to paste is from a different version of Microsoft MakeCode. Pasting it may cause issues with your current project. Are you sure you want to continue?": "The code you're trying to paste is from a different version of EzyBlocks Arcade. Pasting it may cause issues with your current project. Are you sure you want to continue?",
+        "The content below is provided by a user, and is not endorsed by Microsoft.": "The content below is provided by a user, and is not endorsed by EzyCode.",
+        "This item was saved with MakeCode {0} (PXT {1}). You are using {2} (PXT {3}). Items from another release or beta may not work here. Add it anyway?": "This item was saved with {0} (PXT {1}). You are using {2} (PXT {3}). Items from another release or beta may not work here. Add it anyway?",
+        "This repository can be added as an **extension** in MakeCode.": "This repository can be added as an **extension** in EzyBlocks Arcade.",
+        "To edit this repository in MakeCode.": "To edit this repository in EzyBlocks Arcade.",
+        "User-provided extension are not endorsed by Microsoft.": "User-provided extensions are not endorsed by EzyCode.",
+        "User-provided extension, not endorsed by Microsoft.": "User-provided extension, not endorsed by EzyCode.",
+        "We need to add a few files to your GitHub repository https://github.com/{0} to make it work with MakeCode.": "We need to add a few files to your GitHub repository https://github.com/{0} to make it work with EzyBlocks Arcade.",
+        "Microsoft MakeCode Arcade": "EzyBlocks Arcade",
+        "Develop your programming skills by quickly creating and modding retro arcade games with Blocks and JavaScript in the MakeCode editor": "Develop your programming skills by quickly creating and modding retro arcade games with Blocks, JavaScript and Python in EzyBlocks Arcade",
+        "Sprites are 2D characters and objects used in all MakeCode Arcade games. Click and drag to draw your own sprite.": "Sprites are 2D characters and objects used in all EzyBlocks Arcade games. Click and drag to draw your own sprite.",
+        "{id:hardware-description}ARCADE is a programmable gamepad for use with MakeCode Arcade.": "ARCADE is a programmable gamepad for use with EzyBlocks Arcade.",
+        "{id:hardware-description}ELECFREAKS micro:bit expansion board for MakeCode Arcade, DIY Programmable Game Console, and STEM Education Kit.": "ELECFREAKS micro:bit expansion board for EzyBlocks Arcade, DIY Programmable Game Console, and STEM Education Kit.",
+        "{id:hardware-description}micro:bit display shield for MakeCode Arcade": "micro:bit display shield for EzyBlocks Arcade",
+        "MQTT for MakeCode - beta": "MQTT for EzyBlocks - beta"
+    };
     var norm = function (l) {
         l = String(l || "").toLowerCase().split(/[-_]/)[0];
         return LANGS.indexOf(l) >= 0 ? l : null;
@@ -84,10 +118,27 @@
                 if (t && t.appTheme) {
                     t.appTheme.organizationWideLogo = "/blocks/arcade/docs/static/ezy/wordmark.svg?v=20261223a";
                     t.appTheme.organizationLogo = "/blocks/arcade/docs/static/ezy/logo.svg?v=20261223a";
+                    t.appTheme.docMenu = [];
+                    t.appTheme.embedUrl = EZY_ARCADE_URL;
+                    delete t.appTheme.privacyUrl;
+                    delete t.appTheme.termsOfUseUrl;
                     if (current === "ca") t.appTheme.copyrightText = FOOTER_CA; // target settings have no translation of their own
                 }
                 return setTarget.apply(this, arguments);
             };
+            if (pxt.Util && typeof pxt.Util.setLocalizedStrings === "function") {
+                var origSetLoc = pxt.Util.setLocalizedStrings;
+                pxt.Util.setLocalizedStrings = function (map) {
+                    if (current === "en") {
+                        var merged = Object.assign({}, EN_OVERRIDES, map || {});
+                        return origSetLoc.call(this, merged);
+                    }
+                    return origSetLoc.call(this, map);
+                };
+                if (current === "en") {
+                    pxt.Util.setLocalizedStrings({});
+                }
+            }
             // there is no region service on this site; without this the editor logs an error at startup
             pxt.Cloud.initRegionAsync = function () { return Promise.resolve(); };
             pxt.Cloud.getRegion = function () { return "unknown"; };

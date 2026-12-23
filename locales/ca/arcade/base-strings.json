@@ -935,7 +935,7 @@
  "SpriteFlag.RelativeToCamera|block": "relatiu a la càmera",
  "SpriteFlag.ShowPhysics|block": "mostra la física",
  "SpriteFlag.StayInScreen|block": "es queda a la pantalla",
- "Sprites are 2D characters and objects used in all MakeCode Arcade games. Click and drag to draw your own sprite.": "Els sprites són personatges i objectes en 2D que es fan servir en tots els jocs de MakeCode Arcade. Fes clic i arrossega per dibuixar el teu propi sprite.",
+ "Sprites are 2D characters and objects used in all MakeCode Arcade games. Click and drag to draw your own sprite.": "Els sprites són personatges i objectes en 2D que es fan servir en tots els jocs d'EzyBlocks Arcade. Fes clic i arrossega per dibuixar el teu propi sprite.",
  "String": "Combina, divideix i cerca textos.",
  "String.charAt": "Retorna el caràcter a l'índex indicat.",
  "String.charAt|block": "caràcter de %this=text|a la posició %pos",

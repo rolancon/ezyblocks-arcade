@@ -1,5 +1,5 @@
 {
-  "version": "20261223c",
+  "version": "20261223d",
   "route": "/blocks/arcade",
   "upstream": {
     "repo": "https://github.com/microsoft/pxt-arcade.git",
@@ -11,7 +11,7 @@
     "nickname": "EzyBlocks Arcade",
     "title": "EzyBlocks Arcade",
     "thumbnailName": "EzyBlocks Arcade",
-    "description": "Make your own retro arcade games with blocks, JavaScript and Python. By EzyCode, based on MakeCode Arcade."
+    "description": "Make your own retro arcade games with blocks, JavaScript and Python. By EzyCode."
   },
   "appTheme": {
     "logoUrl": "https://ezycode.tech/",
@@ -36,12 +36,7 @@
     "selectLanguage": true,
     "disableLiveTranslations": true,
     "chooseLanguageRestrictionOnNewProject": true,
-    "docMenu": [
-      {
-        "name": "Docs",
-        "path": "https://arcade.makecode.com/docs"
-      }
-    ],
+    "docMenu": [],
     "githubEditor": false,
     "multiplayer": false,
     "shareToKiosk": false,
@@ -54,7 +49,8 @@
       "blocksErrorList": {}
     },
     "organizationWideLogo": "/static/ezy/wordmark.svg",
-    "organizationLogo": "/static/ezy/logo.svg"
+    "organizationLogo": "/static/ezy/logo.svg",
+    "embedUrl": "https://ezycode.tech/blocks/arcade/"
   },
   "removeAppTheme": [
     "homeScreenHero",
@@ -63,7 +59,9 @@
     "tours",
     "ocvAppId",
     "ocvFrameUrl",
-    "socialOptions"
+    "socialOptions",
+    "privacyUrl",
+    "termsOfUseUrl"
   ],
   "colors": {
     "pxt-header-background": "#1a1a1a",

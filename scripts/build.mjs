@@ -94,6 +94,12 @@ function post() {
     for (const f of ["pxtapp.js", "target.js", "main.js", "semantic.css"]) h = h.replaceAll(cfg.route + "/" + f + '"', cfg.route + "/" + f + "?v=" + cfg.version + '"');
     sub('href="' + cfg.route + '/semantic.css?v=' + cfg.version + '" type="text/css">', 'href="' + cfg.route + '/semantic.css?v=' + cfg.version + '" type="text/css">\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">');
     sub('href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">', 'href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-home.css?v=' + cfg.version + '" type="text/css">\n    <script defer src="' + cfg.route + '/ezy-home.js?v=' + cfg.version + '"><\/script>');
+
+    // fix unreplaced @cdnUrl@ meta image placeholders and strip Microsoft App Insights telemetry
+    h = h.replaceAll("@cdnUrl@/blob/71b776fd67eab3eb8c4d6015e000aae7a2891397/static/ezy/icon-192.png", "https://ezycode.tech" + cfg.route + "/docs/static/ezy/icon-192.png");
+    h = h.replaceAll("@cdnUrl@/blob/ef0ee9920ad5edeacce99d8701a33b602918dfe1/static/ezy/card.png", "https://ezycode.tech" + cfg.route + "/docs/static/ezy/card.png");
+    h = h.replace('class="ui large main loader msft"', 'class="ui large main loader"');
+    h = h.replace(/<!-- include apptracking\.html -->[\s\S]*?<!-- end include apptracking\.html -->/, "<!-- Telemetry disabled for EzyBlocks Arcade -->\n<script>window.loadAppInsights = function () { return false; };<\/script>");
     fs.writeFileSync(idx, h);
 
     // images in the stylesheets: correct the path, drop the Microsoft logos on the loading screens
@@ -102,6 +108,30 @@ function post() {
         const out = css.replace(/url\(["']?\.\.\/docs\/static\/(Mic|org)[^)]*\)/g, "none").replaceAll("../docs/static/", "docs/static/");
         if (out !== css) fs.writeFileSync(p, out);
     }
+
+    // strip Microsoft branding & telemetry from local reference/docs HTML pages
+    const docsLogo = '<a class="logo-group" role="menuitem" href="' + cfg.route + '/" style="text-decoration:none;color:inherit;"><img class="desktop-only" src="' + cfg.route + '/docs/static/ezy/wordmark.svg" alt="EzyCode" style="height:24px;width:auto;"><img class="desktop-hidden" src="' + cfg.route + '/docs/static/ezy/logo.svg" alt="EzyCode" style="height:24px;width:auto;"><div class="header-title desktop-only"><span>EzyBlocks Arcade</span></div></a>';
+    const docsFooter = '<!-- include footer.html -->\n<footer class="ui vertical footer segment hideprint docs inverted" aria-hidden="false"><div class="ui center aligned container"><div class="ui container horizontal small divided link list"><a class="item" href="https://ezycode.tech/" target="_blank" rel="noopener">EzyCode</a><a class="item" href="' + cfg.route + '/">EzyBlocks Arcade</a></div><div class="ui container horizontal small link list" style="margin-top:0.5rem;"><span class="item">' + cfg.appTheme.copyrightText + '</span></div></div></footer>\n<!-- end include footer.html -->';
+    const walkDocs = dir => {
+        for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+            const p = path.join(dir, ent.name);
+            if (ent.isDirectory()) walkDocs(p);
+            else if (ent.name.endsWith(".html")) {
+                let dh = fs.readFileSync(p, "utf8");
+                const orig = dh;
+                dh = dh.replaceAll('content="@msmakecode"', 'content=""')
+                    .replaceAll('property="og:site_name" content="Microsoft MakeCode"', 'property="og:site_name" content="EzyBlocks Arcade"')
+                    .replaceAll('content="docs/static/ezy/card.png"', 'content="https://ezycode.tech' + cfg.route + '/docs/static/ezy/card.png"')
+                    .replaceAll('href="docs/static/ezy/icon-192.png"', 'href="' + cfg.route + '/docs/static/ezy/icon-192.png"')
+                    .replace(/<div class="logo-group" role="menuitem">[\s\S]*?<\/div>\s*<\/div>/, docsLogo)
+                    .replace(/<form id="tocsearch1"[\s\S]*?<\/form>/, "")
+                    .replace(/<!-- include footer\.html -->[\s\S]*?<!-- end include footer\.html -->/, docsFooter)
+                    .replace(/<!-- include tracking\.html -->[\s\S]*?<!-- end include tracking\.html -->/, "");
+                if (dh !== orig) fs.writeFileSync(p, dh);
+            }
+        }
+    };
+    if (fs.existsSync(path.join(site, "docs"))) walkDocs(path.join(site, "docs"));
     console.log("site ready:", site);
 }
 
