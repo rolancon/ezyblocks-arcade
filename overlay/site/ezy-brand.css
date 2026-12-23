@@ -8,6 +8,17 @@
     align-items: center;
     padding: 0 0 0 12px !important;
     margin: 0;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+#mainmenu .ui.item.logo.organization:hover {
+    opacity: 0.9;
+}
+
+#mainmenu .ui.item.logo.organization:focus-visible {
+    outline: 2px solid #FFC93C !important;
+    outline-offset: 2px !important;
 }
 
 #mainmenu .ui.item.logo.organization img.ui.logo {

@@ -1,9 +1,10 @@
-/* EzyBlocks Arcade: language selection.
+/* EzyBlocks Arcade: language selection & EzyCode header logo link.
  * Order: ?lang= in the URL, then the saved choice, then English.
  * The choice lives in its own key, apart from EzyBlocks Beginner, EzyBlocks Plus and ezycode.tech. */
 (function () {
     var KEY = "ezyblocks-arcade-lang";
     var LANGS = ["en", "ca"];
+    var EZY_HOME_URL = "https://ezycode.tech/";
     var FOOTER_CA = "EzyBlocks Arcade, d'EzyCode. Basat en Microsoft MakeCode Arcade, (c) Microsoft Corporation, llicència MIT. Sense cap vincle amb Microsoft ni el seu aval.";
     var norm = function (l) {
         l = String(l || "").toLowerCase().split(/[-_]/)[0];
@@ -28,6 +29,50 @@
     if (fromUrl) save(fromUrl);
     reflect(current);
     document.documentElement.lang = current;
+
+    // Make the top-left EzyCode wordmark / mobile logo navigate to ezycode.tech (matching Beginner & Plus).
+    // Leave the sibling .ui.item.logo.brand ("EzyBlocks Arcade" pill) untouched so it keeps its return-to-home behaviour.
+    var ORG_SEL = "#mainmenu .ui.item.logo.organization";
+    var enhanceOrgLogo = function () {
+        var nodes = document.querySelectorAll(ORG_SEL + ":not([data-ezy-link])");
+        for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            el.setAttribute("data-ezy-link", "1");
+            el.removeAttribute("aria-hidden");
+            el.setAttribute("role", "link");
+            el.setAttribute("tabindex", "0");
+            el.setAttribute("title", "ezycode.tech");
+            el.setAttribute("aria-label", "EzyCode — ezycode.tech");
+        }
+    };
+    document.addEventListener("click", function (ev) {
+        var target = ev.target && ev.target.closest ? ev.target.closest(ORG_SEL) : null;
+        if (!target) return;
+        ev.preventDefault();
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) {
+            window.open(EZY_HOME_URL, "_blank", "noopener");
+        } else {
+            window.location.href = EZY_HOME_URL;
+        }
+    });
+    document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        var target = ev.target && ev.target.closest ? ev.target.closest(ORG_SEL) : null;
+        if (!target) return;
+        ev.preventDefault();
+        window.location.href = EZY_HOME_URL;
+    });
+    var initOrgObserver = function () {
+        enhanceOrgLogo();
+        if (typeof MutationObserver === "function" && document.body) {
+            new MutationObserver(enhanceOrgLogo).observe(document.body, { childList: true, subtree: true });
+        }
+    };
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initOrgObserver, { once: true });
+    } else {
+        initOrgObserver();
+    }
 
     window.ezyLang = {
         key: KEY,
