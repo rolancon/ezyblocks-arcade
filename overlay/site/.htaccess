@@ -1,0 +1,6 @@
+# EzyBlocks Arcade: always revalidate entry HTML, service workers, and unversioned JSON
+<IfModule mod_headers.c>
+    <FilesMatch "^(index\.html|simulator\.html|serviceworker\.js|simulatorserviceworker\.js|targetconfig\.json|target\.json)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
