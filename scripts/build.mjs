@@ -43,8 +43,23 @@ function prepare() {
 
     const tc = rj(path.join(up, "targetconfig.json"));
     tc.galleries = {};
+    for (const h of tc.hardwareOptions || []) {
+        if (typeof h.imageUrl === "string" && h.imageUrl.startsWith("/static/"))
+            h.imageUrl = cfg.route + "/docs" + h.imageUrl;
+    }
     delete tc.multiplayer; delete tc.teachertool; delete tc.kiosk; delete tc.skillMap; delete tc.electronManifest;
     wj(path.join(up, "targetconfig.json"), tc);
+
+    // Fix root-relative hardware card imageUrl in hw---* libs for subpath hosting
+    for (const d of fs.readdirSync(path.join(up, "libs")).filter(n => n.startsWith("hw---"))) {
+        const pf = path.join(up, "libs", d, "pxt.json");
+        if (!fs.existsSync(pf)) continue;
+        const pj = rj(pf);
+        if (pj.card && typeof pj.card.imageUrl === "string" && pj.card.imageUrl.startsWith("/static/")) {
+            pj.card.imageUrl = cfg.route + "/docs" + pj.card.imageUrl;
+            wj(pf, pj);
+        }
+    }
 
     // ---- EzyCode header colours ----
     const themeFile = path.join(up, "theme/color-themes/arcade-light.json");
