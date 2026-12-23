@@ -92,6 +92,7 @@ function post() {
     h = h.replace(/<script type="text\/javascript">\s*if\(\/\[&\?\]translate=1[\s\S]*?<\/script>/, "");
     // cache-busting for everything that changes with a release
     for (const f of ["pxtapp.js", "target.js", "main.js", "semantic.css"]) h = h.replaceAll(cfg.route + "/" + f + '"', cfg.route + "/" + f + "?v=" + cfg.version + '"');
+    sub('href="' + cfg.route + '/semantic.css?v=' + cfg.version + '" type="text/css">', 'href="' + cfg.route + '/semantic.css?v=' + cfg.version + '" type="text/css">\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">');
     fs.writeFileSync(idx, h);
 
     // images in the stylesheets: correct the path, drop the Microsoft logos on the loading screens

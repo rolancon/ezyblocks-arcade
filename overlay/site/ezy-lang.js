@@ -36,7 +36,11 @@
         install: function (pxt) {
             var setTarget = pxt.setAppTarget;
             pxt.setAppTarget = function (t) {
-                if (current === "ca" && t && t.appTheme) t.appTheme.copyrightText = FOOTER_CA; // target settings have no translation of their own
+                if (t && t.appTheme) {
+                    t.appTheme.organizationWideLogo = "/blocks/arcade/docs/static/ezy/wordmark.svg?v=20261223a";
+                    t.appTheme.organizationLogo = "/blocks/arcade/docs/static/ezy/logo.svg?v=20261223a";
+                    if (current === "ca") t.appTheme.copyrightText = FOOTER_CA; // target settings have no translation of their own
+                }
                 return setTarget.apply(this, arguments);
             };
             // there is no region service on this site; without this the editor logs an error at startup

@@ -1,0 +1,113 @@
+/* EzyBlocks Arcade header branding — matches EzyBlocks Beginner & EzyBlocks Plus */
+#mainmenu {
+    border-bottom: 2px solid #FFC93C;
+}
+
+#mainmenu .ui.item.logo.organization {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0 0 12px !important;
+    margin: 0;
+}
+
+#mainmenu .ui.item.logo.organization img.ui.logo {
+    height: 30px;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    display: block;
+}
+
+#mainmenu .ui.item.logo.organization img.ui.image.mobile.only {
+    height: 28px;
+    width: auto;
+    margin: 0;
+}
+
+/* Remove MakeCode's vertical white divider between organization and brand */
+#mainmenu .ui.item.logo.brand:before,
+.menubar .ui.menu .brand:before {
+    display: none !important;
+    content: none !important;
+}
+
+#mainmenu .ui.item.logo.brand {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 8px 0 8px !important;
+    margin: 0;
+}
+
+/* Yellow rounded pill badge — exact EzyCode house style (#FFC93C / #1F2A44) */
+#mainmenu .ui.item.logo.brand .name,
+#mainmenu .ui.item.logo.brand .name-short,
+#mainmenu .ui.item.logo.brand button.name,
+#mainmenu .ui.item.logo.brand button.name-short {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: #FFC93C !important;
+    color: #1F2A44 !important;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+    line-height: 1.15 !important;
+    white-space: nowrap !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+}
+
+#mainmenu .ui.item.logo.brand button.name .common-button-flex,
+#mainmenu .ui.item.logo.brand button.name-short .common-button-flex,
+#mainmenu .ui.item.logo.brand button.name .common-button-label,
+#mainmenu .ui.item.logo.brand button.name-short .common-button-label {
+    color: #1F2A44 !important;
+    font-weight: 800 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+}
+
+#mainmenu .ui.item.logo.brand button.name:hover,
+#mainmenu .ui.item.logo.brand button.name-short:hover {
+    background: #ffd666 !important;
+    color: #1F2A44 !important;
+}
+
+#mainmenu .ui.item.logo.brand button.name:focus-visible,
+#mainmenu .ui.item.logo.brand button.name-short:focus-visible {
+    outline: 2px solid #FFC93C !important;
+    outline-offset: 2px !important;
+}
+
+/* Keep MakeCode's responsive toggle between full name and short name */
+#mainmenu .ui.item.logo.brand .name-short,
+#mainmenu .ui.item.logo.brand button.name-short {
+    display: none !important;
+}
+
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+    #mainmenu .ui.item.logo.brand .name,
+    #mainmenu .ui.item.logo.brand button.name {
+        display: none !important;
+    }
+    #mainmenu .ui.item.logo.brand .name-short,
+    #mainmenu .ui.item.logo.brand button.name-short {
+        display: inline-flex !important;
+    }
+}
+
+@media only screen and (max-width: 991px) {
+    #mainmenu .ui.item.logo.organization img.ui.logo {
+        display: none !important;
+    }
+    #mainmenu .ui.item.logo.organization img.ui.image.mobile.only {
+        display: block !important;
+    }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "20261222a",
+  "version": "20261223a",
   "route": "/blocks/arcade",
   "upstream": {
     "repo": "https://github.com/microsoft/pxt-arcade.git",
@@ -52,11 +52,11 @@
     "experiments": [],
     "enabledFeatures": {
       "blocksErrorList": {}
-    }
+    },
+    "organizationWideLogo": "/static/ezy/wordmark.svg",
+    "organizationLogo": "/static/ezy/logo.svg"
   },
   "removeAppTheme": [
-    "organizationLogo",
-    "organizationWideLogo",
     "homeScreenHero",
     "homeScreenHeroGallery",
     "crowdinProject",
