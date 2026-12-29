@@ -127,3 +127,49 @@
         display: block !important;
     }
 }
+
+/* Mobile header: show the full EzyCode wordmark (Ezy + white "Code") and the yellow "EzyBlocks Arcade" pill, as on desktop. */
+@media only screen and (max-width: 991px) {
+    #mainmenu .ui.item.logo.organization img.ui.logo.mobile.hide {
+        display: block !important;
+    }
+    #mainmenu .ui.item.logo.organization img.ui.image.mobile.only {
+        display: none !important;
+    }
+    #mainmenu .ui.item.logo.brand.mobile.hide {
+        display: inline-flex !important;
+    }
+    #mainmenu .ui.item.logo.organization {
+        padding-left: 8px !important;
+    }
+}
+
+/* The yellow "EzyBlocks Arcade" pill reloads the editor: the whole pill area is clickable, also on the home screen. */
+#mainmenu .ui.item.logo.brand,
+#mainmenu .ui.item.logo.brand * {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Narrow editor screens: the Blocks/JavaScript switch overlapped the yellow pill.
+   Keep the wordmark and pill on the first row and move the editor switch to a second row. */
+@media only screen and (max-width: 560px) {
+    #mainmenu:has(.editor-menuitem) {
+        height: 108px !important;
+        flex-wrap: wrap;
+        align-content: flex-start;
+    }
+    #mainmenu:has(.editor-menuitem) .center.menu {
+        position: absolute !important;
+        top: 54px !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+        margin: 0 !important;
+        height: 52px !important;
+    }
+    #mainmenu:has(.editor-menuitem) ~ #blocksEditor,
+    body:has(#mainmenu .editor-menuitem) #blocksEditor {
+        top: 108px !important;
+    }
+}

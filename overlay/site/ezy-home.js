@@ -1,4 +1,4 @@
-/* EzyBlocks Arcade — EzyCode retro-arcade home screen hero banner (EN / CA). */
+/* EzyBlocks Arcade — EzyCode retro-arcade home screen hero banner (EN / NL / CA). */
 (function () {
     var COPY = {
         en: {
@@ -7,6 +7,13 @@
             subtitle: "Build playable retro games with blocks, JavaScript, or Python.",
             cta: "Start coding",
             ariaRegion: "EzyBlocks Arcade welcome banner"
+        },
+        nl: {
+            kicker: "EZYCODE \u2022 RETRO ARCADE",
+            headline: "Maak je eigen arcadegames",
+            subtitle: "Bouw speelbare retrogames met blokken, JavaScript of Python.",
+            cta: "Begin met programmeren",
+            ariaRegion: "Welkomstbanner van EzyBlocks Arcade"
         },
         ca: {
             kicker: "EZYCODE \u2022 ARCADE RETRO",
@@ -24,7 +31,10 @@
         } else {
             l = document.documentElement.lang || "en";
         }
-        return String(l).toLowerCase().indexOf("ca") === 0 ? "ca" : "en";
+        l = String(l).toLowerCase();
+        if (l.indexOf("ca") === 0) return "ca";
+        if (l.indexOf("nl") === 0) return "nl";
+        return "en";
     };
 
     // Original EzyCode 8-bit pixel-art SVG (crispEdges): retro arcade controller + mini pixel screen + stars.

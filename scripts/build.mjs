@@ -91,8 +91,35 @@ function post() {
     cp(src, site);
     for (const f of cfg.removeFromSite) fs.rmSync(path.join(site, f), { recursive: true, force: true });
     cp(path.join(root, "overlay/site"), site);
-    // only English (built in) and Catalan are offered
-    for (const l of fs.readdirSync(path.join(site, "locales"))) if (l !== "ca") fs.rmSync(path.join(site, "locales", l), { recursive: true });
+    // only English (built in), Dutch and Catalan are offered
+    for (const l of fs.readdirSync(path.join(site, "locales"))) if (l !== "ca" && l !== "nl") fs.rmSync(path.join(site, "locales", l), { recursive: true });
+    // pxt staticpkg did not emit locales/nl from --locs-src; copy the validated Dutch files if needed
+    {
+        const nlOut = path.join(site, "locales", "nl");
+        const nlSrc = path.join(root, "locales", "nl");
+        if (!fs.existsSync(path.join(nlOut, "strings.json")) && fs.existsSync(path.join(nlSrc, "strings.json"))) {
+            fs.mkdirSync(nlOut, { recursive: true });
+            const trimMap = (obj) => {
+                const out = {};
+                for (const k of Object.keys(obj).sort()) {
+                    const v = String(obj[k]).trim();
+                    if (v) out[k] = v;
+                }
+                return out;
+            };
+            const pairs = [
+                ["strings.json", "strings.json"],
+                ["target-strings.json", path.join("arcade", "target-strings.json")],
+                ["sim-strings.json", path.join("arcade", "sim-strings.json")],
+                ["bundled-strings.json", path.join("arcade", "base-strings.json")],
+            ];
+            for (const [dest, src] of pairs) {
+                const data = trimMap(JSON.parse(fs.readFileSync(path.join(nlSrc, src), "utf8")));
+                fs.writeFileSync(path.join(nlOut, dest), JSON.stringify(data, null, 2) + "\n");
+            }
+        }
+    }
+
 
     const idx = path.join(site, "index.html");
     let h = fs.readFileSync(idx, "utf8");
@@ -176,7 +203,8 @@ function post() {
         "blockly.css", "rtlsemantic.css", "worker.js", "monacoworker.js", "tsworker.js",
         "ezycode-favicon.svg", "docs/static/ezy/logo.svg", "docs/static/ezy/wordmark.svg",
         "docs/static/ezy/card.png", "docs/static/ezy/icon-192.png",
-        "locales/ca/strings.json", "locales/ca/target-strings.json", "locales/ca/sim-strings.json", "locales/ca/bundled-strings.json"
+        "locales/ca/strings.json", "locales/ca/target-strings.json", "locales/ca/sim-strings.json", "locales/ca/bundled-strings.json",
+        "locales/nl/strings.json", "locales/nl/target-strings.json", "locales/nl/sim-strings.json", "locales/nl/bundled-strings.json"
     ];
     const precache = [routeSlash];
     for (const f of versionedAssets) {
@@ -252,6 +280,7 @@ function post() {
 if (!process.argv.includes("--post")) {
     prepare();
     run("node", ["scripts/validate-ca.mjs", ...process.argv.slice(2)]);
+    run("node", ["scripts/validate-nl.mjs", ...process.argv.slice(2)]);
     run("node", ["node_modules/pxt-core/built/pxt.js", "staticpkg", "--route", cfg.route, "--no-appcache", "--locs-src", path.join(root, "locales")], up);
 }
 post();

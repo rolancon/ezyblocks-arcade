@@ -3,10 +3,11 @@
  * The choice lives in its own key, apart from EzyBlocks Beginner, EzyBlocks Plus and ezycode.tech. */
 (function () {
     var KEY = "ezyblocks-arcade-lang";
-    var LANGS = ["en", "ca"];
+    var LANGS = ["en", "nl", "ca"];
     var EZY_HOME_URL = "https://ezycode.tech/";
     var EZY_ARCADE_URL = "https://ezycode.tech/blocks/arcade/";
     var FOOTER_CA = "EzyBlocks Arcade, d'EzyCode. Basat en Microsoft MakeCode Arcade, (c) Microsoft Corporation, llicència MIT. Sense cap vincle amb Microsoft ni el seu aval.";
+    var FOOTER_NL = "EzyBlocks Arcade van EzyCode. Gebaseerd op Microsoft MakeCode Arcade, (c) Microsoft Corporation, MIT-licentie. Niet verbonden aan Microsoft en niet door Microsoft onderschreven.";
     var EN_OVERRIDES = {
         "MakeCode Home": "EzyBlocks Arcade Home",
         "MakeCode {0} Logo, return to home page": "EzyBlocks {0} Logo, return to home page",
@@ -96,6 +97,52 @@
         ev.preventDefault();
         window.location.href = EZY_HOME_URL;
     });
+    // Clicking anywhere on the yellow "EzyBlocks Arcade" pill reloads the editor in the current language
+    // (instead of MakeCode's go-home flow, which could drop ?lang= and ask to save).
+    var PILL_SEL = "#mainmenu .ui.item.logo.brand";
+    var reloadEditor = function () {
+        try {
+            var url = new URL(window.location.href);
+            url.searchParams.delete("locale");
+            url.searchParams.set("lang", current);
+            url.hash = "";
+            var next = url.pathname + url.search;
+            if (next === window.location.pathname + window.location.search && !window.location.hash) {
+                window.location.reload();
+            } else {
+                window.location.href = next;
+            }
+        } catch (e) {
+            window.location.reload();
+        }
+    };
+    var pillFromEvent = function (ev) {
+        if (ev.target && ev.target.closest) {
+            var hit = ev.target.closest(PILL_SEL);
+            if (hit) return hit;
+        }
+        // padding around the pill belongs to the pill too
+        var brand = document.querySelector(PILL_SEL);
+        if (!brand || typeof ev.clientX !== "number") return null;
+        var r = brand.getBoundingClientRect();
+        if (r.width && ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) return brand;
+        return null;
+    };
+    document.addEventListener("click", function (ev) {
+        if (!pillFromEvent(ev)) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        reloadEditor();
+    }, true);
+    document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        var t = ev.target && ev.target.closest ? ev.target.closest(PILL_SEL) : null;
+        if (!t) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        reloadEditor();
+    }, true);
     var initOrgObserver = function () {
         enhanceOrgLogo();
         if (typeof MutationObserver === "function" && document.body) {
@@ -122,7 +169,8 @@
                     t.appTheme.embedUrl = EZY_ARCADE_URL;
                     delete t.appTheme.privacyUrl;
                     delete t.appTheme.termsOfUseUrl;
-                    if (current === "ca") t.appTheme.copyrightText = FOOTER_CA; // target settings have no translation of their own
+                    if (current === "ca") t.appTheme.copyrightText = FOOTER_CA;
+                    if (current === "nl") t.appTheme.copyrightText = FOOTER_NL; // target settings have no translation of their own
                 }
                 return setTarget.apply(this, arguments);
             };

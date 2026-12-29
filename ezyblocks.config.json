@@ -1,5 +1,5 @@
 {
-  "version": "20261223e",
+  "version": "20261229a",
   "route": "/blocks/arcade",
   "upstream": {
     "repo": "https://github.com/microsoft/pxt-arcade.git",
@@ -30,6 +30,7 @@
     "copyrightText": "EzyBlocks Arcade by EzyCode. Based on Microsoft MakeCode Arcade, (c) Microsoft Corporation, MIT License. Not affiliated with or endorsed by Microsoft.",
     "availableLocales": [
       "en",
+      "nl",
       "ca"
     ],
     "defaultLocale": "en",
