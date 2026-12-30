@@ -48,3 +48,8 @@ node verify/verify.cjs https://ezycode.tech/blocks/arcade/ /tmp/shots
 EzyBlocks Arcade is licensed under the **MIT License** — see [`LICENSE`](LICENSE) and [`EZYBLOCKS-ARCADE-NOTICE.md`](EZYBLOCKS-ARCADE-NOTICE.md).
 
 Based on **Microsoft MakeCode Arcade** (<https://arcade.makecode.com>, `microsoft/pxt-arcade` `v4.2.2`), Copyright © Microsoft Corporation. EzyBlocks Arcade and EzyCode are independent projects and are **not affiliated with, endorsed by, or sponsored by Microsoft Corporation**.
+
+## Contributors
+
+- [rolancon](https://github.com/rolancon)
+- Grok Bot
