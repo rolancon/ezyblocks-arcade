@@ -43,6 +43,14 @@ node scripts/build.mjs --post
 node verify/verify.cjs https://ezycode.tech/blocks/arcade/ /tmp/shots
 ```
 
+## Tutorials
+
+The home screen has an **Open tutorial** button (Dutch: **Tutorial openen**, Catalan: **Obre un tutorial**) next to **Import**. It opens a MakeCode-format tutorial file (`.md`) from the user's own computer. The file is read in the browser and is never uploaded. The same action is in the editor's settings menu.
+
+Tutorials can embed images as `![description](data:image/png;base64,...)`. Put `### @explicitHints true` at the top of such a tutorial so the images and the text after them stay visible in each step.
+
+Hosted tutorials are served from `docs/ezy/` on the web server and are not part of this repository or its build. A later deploy of the editor must keep that folder on the server.
+
 ## License & Upstream Attribution
 
 EzyBlocks Arcade is licensed under the **MIT License** — see [`LICENSE`](LICENSE) and [`EZYBLOCKS-ARCADE-NOTICE.md`](EZYBLOCKS-ARCADE-NOTICE.md).

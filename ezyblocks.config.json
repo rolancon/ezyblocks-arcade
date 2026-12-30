@@ -1,5 +1,5 @@
 {
-  "version": "20261229a",
+  "version": "20261230a",
   "route": "/blocks/arcade",
   "upstream": {
     "repo": "https://github.com/microsoft/pxt-arcade.git",
@@ -45,6 +45,8 @@
     "immersiveReader": false,
     "showOpenInVscode": false,
     "shareHomepageContent": false,
+    "shareFinishedTutorials": false,
+    "tutorialExplicitHints": true,
     "experiments": [],
     "enabledFeatures": {
       "blocksErrorList": {}

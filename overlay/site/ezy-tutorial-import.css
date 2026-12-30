@@ -1,0 +1,62 @@
+/* EzyBlocks Arcade: "Open tutorial" button, settings menu item and message dialog. */
+#ezy-tutorial-open.ezy-tutorial-btn {
+    margin-right: 0.5rem;
+    background: #FFC93C;
+    color: #1a1a1a;
+    border-color: #e0a800;
+    font-weight: 700;
+}
+#ezy-tutorial-open.ezy-tutorial-btn:hover,
+#ezy-tutorial-open.ezy-tutorial-btn:focus {
+    background: #ffd766;
+    color: #1a1a1a;
+}
+.ezy-tutorial-icon {
+    flex: 0 0 auto;
+    vertical-align: -0.15em;
+}
+.ezy-tutorial-menu-item .ezy-tutorial-icon {
+    width: 1.1em;
+    height: 1.1em;
+}
+.ezy-tutorial-msg {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 1rem;
+}
+.ezy-tutorial-msg__box {
+    background: #fff;
+    color: #1a1a1a;
+    border-radius: 0.6rem;
+    border-top: 6px solid #FFC93C;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    max-width: 30rem;
+    width: 100%;
+    padding: 1.4rem 1.5rem 1.2rem;
+    font-size: 1.1rem;
+    line-height: 1.45;
+}
+.ezy-tutorial-msg__box p {
+    margin: 0 0 1.1rem;
+}
+.ezy-tutorial-msg__ok {
+    display: block;
+    margin-left: auto;
+    background: #21ba45;
+    color: #fff;
+    border: 0;
+    border-radius: 0.35rem;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.55rem 1.4rem;
+    cursor: pointer;
+}
+.ezy-tutorial-msg__ok:focus {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 2px;
+}

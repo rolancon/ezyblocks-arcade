@@ -63,6 +63,36 @@
                 };
             }
 
+            // Separately hosted tutorials can change without a new editor release.
+            if (pxt.Cloud && typeof pxt.Cloud.markdownAsync === "function") {
+                var origMarkdown = pxt.Cloud.markdownAsync;
+                pxt.Cloud.markdownAsync = function (docid, locale, propagateExceptions, downloadTutorialBundle) {
+                    var self = this;
+                    var args = arguments;
+                    var web = pxt.webConfig || {};
+                    if (!web.isStatic || typeof docid !== "string" || !/^\/?ezy\/[^?#]+\.md$|^\/?ezy\/[^/?#]+$/.test(docid)) {
+                        return origMarkdown.apply(this, args);
+                    }
+                    var filename = docid.replace(/^\//, "");
+                    if (!/\.md$/.test(filename)) filename += ".md";
+                    var prefix = web.relprefix || cfg.relprefix || "/blocks/arcade/";
+                    return fetch(prefix + "docs/" + filename, { cache: "no-cache" }).then(function (resp) {
+                        if (!resp.ok) {
+                            var error = new Error("HTTP " + resp.status);
+                            error.http = true;
+                            throw error;
+                        }
+                        return resp.text();
+                    }).catch(function (error) {
+                        if (error && error.http) {
+                            if (propagateExceptions) throw error;
+                            return "";
+                        }
+                        return origMarkdown.apply(self, args);
+                    });
+                };
+            }
+
             // Register our release-versioned service worker (pxt skips registration when isStatic is true).
             var swUrl = (pxt.webConfig && pxt.webConfig.serviceworkerjs) || cfg.serviceworkerjs;
             var scope = (pxt.webConfig && pxt.webConfig.relprefix) || cfg.relprefix || "/blocks/arcade/";

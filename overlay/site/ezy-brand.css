@@ -173,3 +173,105 @@
         top: 108px !important;
     }
 }
+
+/* Readable, compact code and wrapped block labels in the tutorial panel */
+.tutorial-content .tutorial-step-content {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.tutorial-content .tutorial-step-content code {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.tutorial-content .tutorial-step-content p:has(> code:only-child) {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 8px;
+    background: #f1f2f4;
+}
+.tutorial-content .tutorial-step-content p:has(> code:only-child) > code {
+    display: block;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    padding: 2px 0 2px 12px;
+    text-indent: -12px;
+    background: transparent;
+    border: 0;
+    color: #222;
+    font-size: 13px;
+    line-height: 1.4;
+}
+.tutorial-content .tutorial-step-content p:has(> code:only-child):not(p:has(> code:only-child) + p:has(> code:only-child)) {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-radius: 5px 5px 0 0;
+}
+.tutorial-content .tutorial-step-content p:has(> code:only-child):not(:has(+ p:has(> code:only-child))) {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-radius: 0 0 5px 5px;
+}
+.tutorial-content .tutorial-step-content p:has(> code:only-child):not(:has(+ p:has(> code:only-child))):not(p:has(> code:only-child) + p:has(> code:only-child)) {
+    border-radius: 5px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+/* Embedded tutorial images */
+.tutorial-content .tutorial-step-content {
+    display: flow-root;
+}
+.tutorial-content .tutorial-step-content {
+    display: flow-root;
+}
+.tutorial-content .tutorial-step-content img,
+.ui.modal .content img {
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+.tutorial-content .tutorial-step-content p:has(> img:only-child) > img {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    background: #eee;
+    border-radius: 5px;
+}
+.ui.modal .content p:has(> img:only-child) {
+    text-align: center;
+    margin-bottom: 4px;
+}
+.ui.modal .content p:has(> img:only-child) > img {
+    display: inline-block;
+    width: 240px;
+    margin: 0 auto;
+    border-radius: 5px;
+}
+.ui.modal .content table {
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 1em;
+}
+.ui.modal .content table th,
+.ui.modal .content table td {
+    padding: 2px 10px;
+    overflow-wrap: anywhere;
+}
+.ui.modal .content table code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.tutorial-content .tutorial-step-content p:has(> img:only-child) {
+    float: right;
+    margin: 0 0 6px 8px;
+    text-align: center;
+}
+
+.ui.modal .scrolling.content {
+    max-height: calc(100vh - 12.5em);
+}

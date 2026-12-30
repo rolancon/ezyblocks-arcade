@@ -139,7 +139,7 @@ function post() {
     // cache-busting for everything that changes with a release
     for (const f of ["pxtweb.js", "pxtapp.js", "target.js", "main.js", "semantic.css"]) h = h.replaceAll(cfg.route + "/" + f + '"', cfg.route + "/" + f + "?v=" + cfg.version + '"');
     sub('href="' + cfg.route + '/semantic.css?v=' + cfg.version + '" type="text/css">', 'href="' + cfg.route + '/semantic.css?v=' + cfg.version + '" type="text/css">\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">');
-    sub('href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">', 'href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-home.css?v=' + cfg.version + '" type="text/css">\n    <script defer src="' + cfg.route + '/ezy-home.js?v=' + cfg.version + '"><\/script>');
+    sub('href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">', 'href="' + cfg.route + '/ezy-brand.css?v=' + cfg.version + '" type="text/css">\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-home.css?v=' + cfg.version + '" type="text/css">\n    <script defer src="' + cfg.route + '/ezy-home.js?v=' + cfg.version + '"><\/script>\n    <link rel="stylesheet" href="' + cfg.route + '/ezy-tutorial-import.css?v=' + cfg.version + '" type="text/css">\n    <script defer src="' + cfg.route + '/ezy-tutorial-import.js?v=' + cfg.version + '"><\/script>');
 
     // fix unreplaced @cdnUrl@ meta image placeholders and strip Microsoft App Insights telemetry
     h = h.replaceAll("@cdnUrl@/blob/71b776fd67eab3eb8c4d6015e000aae7a2891397/static/ezy/icon-192.png", "https://ezycode.tech" + cfg.route + "/docs/static/ezy/icon-192.png");
@@ -196,7 +196,7 @@ function post() {
 
     // generate release-versioned serviceworker.js (network-first for HTML/JSON, cache-first for versioned assets, offline fallback)
     const routeSlash = cfg.route + "/";
-    const versionedAssets = ["ezy-lang.js", "ezy-release.js", "pxtweb.js", "pxtapp.js", "target.js", "main.js", "semantic.css", "ezy-brand.css", "ezy-home.css", "ezy-home.js", "targetconfig.json"];
+    const versionedAssets = ["ezy-lang.js", "ezy-release.js", "pxtweb.js", "pxtapp.js", "target.js", "main.js", "semantic.css", "ezy-brand.css", "ezy-home.css", "ezy-home.js", "ezy-tutorial-import.css", "ezy-tutorial-import.js", "targetconfig.json"];
     const staticAssets = [
         "simulator.html", "sim.css", "pxtsim.js", "sim.js", "semantic.js", "jquery.js",
         "pxtlib.js", "pxtcompiler.js", "pxtpy.js", "pxtworker.js", "pxtembed.js",
@@ -240,7 +240,8 @@ function post() {
         "    if (request.mode === \"navigate\") return true;",
         "    const p = url.pathname;",
         "    return p === ROUTE || p === ROUTE + \"index.html\" || p === ROUTE + \"simulator.html\" ||",
-        "        p === ROUTE + \"targetconfig.json\" || p === ROUTE + \"target.json\";",
+        "        p === ROUTE + \"targetconfig.json\" || p === ROUTE + \"target.json\" ||",
+        "        p.startsWith(ROUTE + \"docs/ezy/\");",
         "}",
         "self.addEventListener(\"fetch\", event => {",
         "    const req = event.request;",
@@ -250,7 +251,7 @@ function post() {
         "    if (url.pathname === ROUTE + \"serviceworker.js\" || url.pathname === ROUTE + \"simulatorserviceworker.js\") return;",
         "    if (isNetworkFirst(req, url)) {",
         "        event.respondWith(",
-        "            fetch(req).then(resp => {",
+        "            fetch(req, url.pathname.startsWith(ROUTE + \"docs/ezy/\") ? { cache: \"no-cache\" } : {}).then(resp => {",
         "                if (resp && resp.ok) {",
         "                    const copy = resp.clone();",
         "                    caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});",
