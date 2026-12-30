@@ -45,7 +45,7 @@ node verify/verify.cjs https://ezycode.tech/blocks/arcade/ /tmp/shots
 
 ## Tutorials
 
-The home screen has an **Open tutorial** button (Dutch: **Tutorial openen**, Catalan: **Obre un tutorial**) next to **Import**. It opens a MakeCode-format tutorial file (`.md`) from the user's own computer. The file is read in the browser and is never uploaded. The same action is in the editor's settings menu.
+The home screen has an **Open tutorial** button (Dutch: **Tutorial openen**, Catalan: **Obre un tutorial**) in the welcome banner, next to the start button. The **Import** button for projects stays as it is. It opens a MakeCode-format tutorial file (`.md`) from the user's own computer. The file is read in the browser and is never uploaded. A `.md` file chosen with **Import**, or dropped on the page, opens as a tutorial in the same way. If a project file is chosen with the tutorial button, a message points to **Import**. The same action is in the editor's settings menu.
 
 Tutorials can embed images as `![description](data:image/png;base64,...)`. Put `### @explicitHints true` at the top of such a tutorial so the images and the text after them stay visible in each step.
 

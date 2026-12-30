@@ -11,6 +11,8 @@
         en: {
             button: "Open tutorial",
             buttonTitle: "Open a tutorial (.md) from your computer",
+            hint: "Follow a lesson step by step",
+            errProject: "This looks like a project, not a tutorial. To open a project, use the Import button.",
             menu: "Open tutorial from computer...",
             errType: "Please choose a tutorial file that ends in .md.",
             errSize: "This file is too big to be a tutorial. A tutorial file is small, usually less than 1 MB.",
@@ -23,6 +25,8 @@
         nl: {
             button: "Tutorial openen",
             buttonTitle: "Open een tutorial (.md) van je computer",
+            hint: "Volg een les stap voor stap",
+            errProject: "Dit lijkt een project, geen tutorial. Gebruik de knop Importeren om een project te openen.",
             menu: "Tutorial openen van computer...",
             errType: "Kies een tutorialbestand dat eindigt op .md.",
             errSize: "Dit bestand is te groot voor een tutorial. Een tutorialbestand is klein, meestal minder dan 1 MB.",
@@ -35,6 +39,8 @@
         ca: {
             button: "Obre un tutorial",
             buttonTitle: "Obre un tutorial (.md) del teu ordinador",
+            hint: "Segueix una lliçó pas a pas",
+            errProject: "Això sembla un projecte, no un tutorial. Fes servir el botó Importa per obrir un projecte.",
             menu: "Obre un tutorial de l\u2019ordinador...",
             errType: "Tria un fitxer de tutorial que acabi en .md.",
             errSize: "Aquest fitxer \u00e9s massa gran per ser un tutorial. Un fitxer de tutorial \u00e9s petit, normalment menys d\u20191 MB.",
@@ -189,9 +195,16 @@
         }
     };
 
+    var isProjectName = function (name) {
+        return /\.(png|hex|uf2|json|zip|mkcd)$/i.test(name || "");
+    };
+
     var handleFile = function (file) {
         if (!file) return;
-        if (!/\.md$/i.test(file.name || "")) { showMessage(t("errType")); return; }
+        if (!/\.md$/i.test(file.name || "")) {
+            showMessage(isProjectName(file.name) ? t("errProject") : t("errType"));
+            return;
+        }
         if (file.size > MAX_BYTES) { showMessage(t("errSize")); return; }
         if (file.size === 0) { showMessage(t("errEmpty")); return; }
         var reader = new FileReader();
@@ -227,35 +240,59 @@
     };
 
     // ---------------------------------------------------------------- buttons
-    var ICON = '<svg class="ezy-tutorial-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' +
-        '<path d="M1.5 3.5A1.5 1.5 0 0 1 3 2h3.2l1.5 1.8H13A1.5 1.5 0 0 1 14.5 5v1H4.2L2 12.5V3.5z" fill="currentColor" opacity="0.55"/>' +
-        '<path d="M2.2 6.5h13l-2 6.5a1 1 0 0 1-1 .7H1.5l1.4-6.6a.7.7 0 0 1 .7-.6z" fill="currentColor"/></svg>';
+    var ICON = '<svg class="ezy-tutorial-icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">' +
+        '<path d="M10 4.2C8.4 3 6.2 2.6 3 2.8v12.4c3.2-.2 5.4.2 7 1.4 1.6-1.2 3.8-1.6 7-1.4V2.8c-3.2-.2-5.4.2-7 1.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M10 4.2v12.4" stroke="currentColor" stroke-width="1.6"/></svg>';
 
     var applyButtonText = function (btn) {
         btn.setAttribute("data-lang", getLang());
         btn.title = t("buttonTitle");
-        btn.setAttribute("aria-label", t("buttonTitle"));
+        btn.setAttribute("aria-label", t("button") + ". " + t("hint"));
         var label = btn.querySelector(".ezy-tutorial-btn__label");
+        var hint = btn.querySelector(".ezy-tutorial-btn__hint");
         if (label) label.textContent = t("button");
+        if (hint) hint.textContent = t("hint");
     };
     var ensureHomeButton = function () {
-        var imp = document.querySelector("#homescreen .import-dialog-btn");
-        if (!imp || !imp.parentNode) return;
-        var existing = imp.parentNode.querySelector("#ezy-tutorial-open");
+        // Remove the earlier button that sat next to Import in the projects row.
+        var old = document.querySelector("#homescreen .import-dialog-btn#ezy-tutorial-open");
+        if (old) old.remove();
+        var actions = document.querySelector("#ezy-home-hero .ezy-home-hero__actions");
+        if (!actions) return;
+        var existing = actions.querySelector("#ezy-tutorial-open");
         if (existing) {
             if (existing.getAttribute("data-lang") !== getLang()) applyButtonText(existing);
-            if (existing.nextSibling !== imp) imp.parentNode.insertBefore(existing, imp);
             return;
         }
         var btn = document.createElement("button");
         btn.type = "button";
         btn.id = "ezy-tutorial-open";
-        btn.className = (typeof imp.className === "string" ? imp.className : "") + " ezy-tutorial-btn";
-        btn.innerHTML = ICON + '<span class="ezy-tutorial-btn__label"></span>';
+        btn.className = "ezy-tutorial-btn";
+        btn.innerHTML = ICON + '<span class="ezy-tutorial-btn__text"><span class="ezy-tutorial-btn__label"></span><span class="ezy-tutorial-btn__hint"></span></span>';
         applyButtonText(btn);
         btn.addEventListener("click", function (ev) { ev.preventDefault(); pickFile(); });
-        imp.parentNode.insertBefore(btn, imp);
+        actions.appendChild(btn);
     };
+
+    // A .md file chosen with Import, or dropped on the page, opens as a tutorial
+    // through the same checks as the tutorial button.
+    var routeMarkdown = function (ev, files) {
+        if (!files || files.length !== 1 || !/\.md$/i.test(files[0].name || "")) return false;
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+        handleFile(files[0]);
+        return true;
+    };
+    document.addEventListener("change", function (ev) {
+        var el = ev.target;
+        if (!el || el.tagName !== "INPUT" || el.type !== "file" || el.id === "ezy-tutorial-file") return;
+        if (routeMarkdown(ev, el.files)) el.value = "";
+    }, true);
+    document.addEventListener("drop", function (ev) {
+        var files = ev.dataTransfer && ev.dataTransfer.files;
+        routeMarkdown(ev, files);
+    }, true);
 
     var applyMenuText = function (li) {
         li.setAttribute("data-lang", getLang());

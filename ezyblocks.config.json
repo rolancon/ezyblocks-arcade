@@ -1,5 +1,5 @@
 {
-  "version": "20261230a",
+  "version": "20261230b",
   "route": "/blocks/arcade",
   "upstream": {
     "repo": "https://github.com/microsoft/pxt-arcade.git",
